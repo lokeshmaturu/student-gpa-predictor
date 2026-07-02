@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>📅 Attendance Guider</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(to right, #f0f4f8, #e8eef3);
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        form {
+            background: white;
+            padding: 25px 35px;
+            border-radius: 16px;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        form:hover {
+            transform: translateY(-3px);
+        }
+
+        input {
+            margin: 10px 0;
+            padding: 10px;
+            width: 250px;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 6px rgba(52, 152, 219, 0.3);
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease-in-out;
+        }
+
+        button:hover {
+            background: #1f5f8a;
+            transform: scale(1.03);
+        }
+
+        .result {
+            font-size: 1.1rem;
+            margin-top: 25px;
+            background: #e8f8f5;
+            color: #117864;
+            border: 1px solid #1abc9c;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 12px;
+            width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .error {
+            background: #ffe6e6;
+            color: #c0392b;
+            border: 1px solid #e74c3c;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 12px;
+            border-radius: 8px;
+            width: 320px;
+            margin: 20px auto;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            color: #16a085;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        a:hover {
+            color: #138d75;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 Attendance Guider</h1>
+    <form method="post">
+        <input type="number" name="completed_days" placeholder="Number of Days Completed" min="1" required><br>
+        <input type="number" step="0.1" name="present_attendance" placeholder="Attendance So Far (%)" min="0" max="100" required><br>
+        <input type="number" name="remaining_days" placeholder="Remaining Working Days" min="1" required><br>
+        <button type="submit">Check Attendance</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            📌 Current Attendance: <b>{{ result.current_attendance }}%</b><br>
+            📅 Days you must attend to reach 75%: <b>{{ result.required_classes }}</b><br>
+            🎯 Final Attendance if you attend them: <b>{{ result.final_attendance }}%</b><br>
+            💡 {{ result.message }}
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">
+            ❌ {{ error }}
+        </div>
+    {% endif %}
+
+    <a href="/">⬅ Back to Grade Predictor</a>
+</body>
+</html>
